@@ -1,6 +1,6 @@
 #!/bin/bash
 #TARGET=/Volumes/TRANSCEND16
-#TARGET=/media/maria/TRANSCEND16
+#TARGET=/run/media/maria/TRANSCEND16
 PREV_DIR="`pwd`"
 PARTIAL_LOG=~/Desktop/backup-partial.log
 if [ -f "$PARTIAL_LOG" ]; then
@@ -80,7 +80,7 @@ customExit(){
     #    NOTE: Error 22 can be due to a missing path, so allow exit in that case.
 }
 
-primaryvol="/media/maria/CRUZER64"
+primaryvol="/run/media/maria/CRUZER64"
 drive_description="CRUZER64 (Black and Red SanDisk Flash Drive)"
 targetvol=
 targetvol_name=
@@ -99,7 +99,7 @@ if [ ! -f "backupnow/__init__.py" ]; then
     xmessage -buttons Ok:0 -default Ok -nearmouse "$0 must run from the BackupNow repo to attempt to mount the drive automatically." $code
 fi
 
-for tryvol in "/media/maria/BACKUP" "/media/maria/CRUZER641" "/media/maria/CRUZER64" "/media/maria/FREEMCBOOT"
+for tryvol in "/run/media/maria/BACKUP" "/run/media/maria/CRUZER641" "/run/media/maria/CRUZER64" "/run/media/maria/FREEMCBOOT" "/media/maria/BACKUP" "/media/maria/CRUZER641" "/media/maria/CRUZER64" "/media/maria/FREEMCBOOT"
 do
     try_vol_name="`basename "$tryvol"`"
     if [ -f "backupnow/mount.py" ]; then
@@ -237,7 +237,7 @@ fi
 #    exit 1
 #fi
 
-SECONDARY=/media/maria/NOT_ON_COMPUTER
+SECONDARY=/run/media/maria/NOT_ON_COMPUTER
 if [ -f $SECONDARY/volume.rc ]; then
     echo "* Backing up NOT_ON_COMPUTER"
     rsync -rt --info=progress2 $SECONDARY/ $TARGET/backup_of_not_on_computer 2> "$ERROR_TMP"
