@@ -28,7 +28,8 @@ if [ "@$MANAGE" = "@true" ]; then
         git pull
         ~/git/BackupNow/manage.sh
         if [ $? -eq 0 ]; then
-            echo "  * The backup was skipped since the system management script ran a different backup."
+            echo "  * The script reported a successful backup."
+            # The backup was skipped since the system management script ran a different backup
             exit 0
         else
             echo "  * The shell backup will run since the updated didn't run a backup."
