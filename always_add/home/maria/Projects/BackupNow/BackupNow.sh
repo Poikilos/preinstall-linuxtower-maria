@@ -53,6 +53,9 @@ customExit(){
     elif [ ! -z "$code" ]; then
         msg="Error code $code: $msg"
     fi
+    if [ -z "$code" ]; then
+        code=1
+    fi
     if [ $code -eq 23 ]; then
         echo "  (ignore the Invalid argument error above since it is related to temporary files or other system files)"
     elif [ $code -eq 20 ]; then
@@ -112,6 +115,8 @@ do
         targetvol="$tryvol"
         targetvol_name="$try_vol_name"
         break
+    else
+        echo "* Tried '$tryvol' (not a directory)"
     fi
 done
 cd "$PREV_DIR"
@@ -138,7 +143,10 @@ TARGET=$targetvol
 echo "* Using volume: '$TARGET'"
 
 DST_PROFILE="$TARGET/$USER"
-mkdir -p "$DST_PROFILE"
+if [ ! -d "$DST_PROFILE" ]; then
+    echo "Creating '$DST_PROFILE'..."
+    mkdir -p "$DST_PROFILE"
+fi
 echo "* Using profile destination: '$DST_PROFILE'"
 
 # Below, home was formerly "Users" to match old mac backup drive:
@@ -150,9 +158,9 @@ DATE="`date '+%Y-%m-%d %H:%M:%S'`"
 DATE_FILE="$TARGET/backup.log"
 if [ -f "$DATE_FILE" ]; then
     rm -f "$DATE_FILE"
-    if [ $? -ne 0 ]; then
-        customExit "Error: $TARGET is readonly. 'rm -f $DATE_FILE' failed."
-        
+    code=$?
+    if [ $code -ne 0 ]; then
+        customExit "Error: $TARGET is readonly. 'rm -f $DATE_FILE' failed." $code
     fi
 fi
 echo "started=\"$DATE\"" > "$DATE_FILE"
@@ -161,7 +169,6 @@ if [ -f "$DATE_FILE" ]; then
     echo "  - OK (wrote $DATE_FILE)"
 else
     customExit "   - FAILED (could not create $DATE_FILE)"
-    
 fi
 echo "* copying Desktop..."
 src="$HOME/Desktop"
